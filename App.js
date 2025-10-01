@@ -5,21 +5,26 @@ import { useState } from 'react';
 
 export default function App() {
   const [navegacao, setNavegacao] = useState('Home');
+
   const navegar = (tela)  =>{
     setNavegacao(tela);
   }
+
+  const renderizacao = () => {
+    switch(navegacao){
+      case 'Home':
+       return <Home navegar={navegar}></Home>
+      case 'Receitas':
+       return <Receitas navegar={navegar}></Receitas>
+      default:
+     <Text> Pagina não encontrada 404.</Text>
+      break;
+    }
+  }
+
   return (
     <View style={styles.container}>
-      {(navegacao === 'Home') ? (
-      <Home navegar={navegar}></Home>
-      ): navegacao === 'Receitas' ? (
-        <Receitas navegar={navegar}></Receitas>
-      ) 
-      : (
-        <Text>
-          Pagina não encontrada 404.
-        </Text>
-      )}
+      {renderizacao()}
     </View>
   );
 }
@@ -27,7 +32,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#0025',
     alignItems: 'center',
     justifyContent: 'center',
   },
